@@ -1,4 +1,4 @@
-const SERVER_URL = 'https://26.javascript.htmlacademy.pro/kekstagram';
+const SERVER_URL = 'https://29.javascript.htmlacademy.pro/kekstagram';
 
 const getData = async () => {
   const response = await fetch(`${SERVER_URL}/data`);
@@ -10,10 +10,11 @@ const getData = async () => {
   return response.json();
 };
 
-const sendData = async (formData) => {
-  const response = await fetch(SERVER_URL, {
+const sendData = async (formData, signal) => {
+  const response = await fetch(`${SERVER_URL}/`, {
     method: 'POST',
     body: formData,
+    signal,
   });
 
   if (!response.ok) {
